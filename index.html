@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mercy Alliance â Discover Your Passion &amp; Purpose</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2b4a;
+    --sky: #6ec6e6;
+    --sky-light: #e8f4fa;
+    --cream: #f8f9fc;
+    --white: #ffffff;
+    --text: #2c2c2c;
+    --muted: #6b7280;
+    --border: #dde6ed;
+    --green: #2d7a4f;
+    --green-light: #d8eedf;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .site-header .logo { cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  .site-header .stage-indicator { font-size: 12px; opacity: 0.65; letter-spacing: 0.3px; }
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: var(--border); height: 4px; }
+  .progress-bar-fill { background: var(--sky); height: 4px; transition: width 0.4s ease; }
+  /* SCREEN */
+  .screen { display: none; }
+  .screen.active { display: block; }
+  /* CONTAINER */
+  .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  /* TYPOGRAPHY */
+  h1 { font-size: 2rem; color: var(--navy); line-height: 1.25; margin-bottom: 12px; font-weight: 800; }
+  h2 { font-size: 1.2rem; color: var(--navy); margin: 32px 0 10px; font-weight: 700; }
+  h3 { font-size: 1rem; color: var(--navy); margin: 20px 0 8px; font-weight: 700; }
+  p { line-height: 1.7; color: var(--text); margin-bottom: 14px; }
+  blockquote {
+    border-left: 3px solid var(--sky);
+    padding: 10px 18px;
+    margin: 20px 0;
+    color: var(--muted);
+    font-style: italic;
+    background: var(--sky-light);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 6px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  /* INPUTS */
+  textarea, input[type="text"], select {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+    border-radius: var(--radius); font-size: 15px; font-family: 'Montserrat', sans-serif;
+    background: var(--white); color: var(--text); resize: vertical; transition: border-color 0.2s; outline: none;
+  }
+  textarea:focus, input[type="text"]:focus, select:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(110,198,230,0.18);
+  }
+  textarea { min-height: 110px; }
+  select { cursor: pointer; }
+  .field { margin-bottom: 24px; }
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 8px; font-size: 14px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    cursor: pointer; border: none; transition: all 0.2s; text-decoration: none;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: #0f1d35; }
+  .btn-sky { background: var(--sky); color: var(--navy); }
+  .btn-sky:hover { background: #55b8dc; }
+  .btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: white; }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 10px 0; font-size: 13px; }
+  .btn-ghost:hover { color: var(--navy); }
+  .nav-btns {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
+  }
+  /* CARDS */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .card-number {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: var(--navy); color: white;
+    border-radius: 50%; font-size: 14px; font-weight: 700; margin-bottom: 12px;
+  }
+  /* HERO */
+  .hero { background: var(--navy); color: white; padding: 64px 24px; text-align: center; }
+  .hero h1 { color: white; font-size: 2.4rem; }
+  .hero p { color: rgba(255,255,255,0.72); max-width: 560px; margin: 16px auto 32px; }
+  .hero-sub { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sky); margin-bottom: 16px; }
+  /* STAGE CARDS */
+  .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; margin: 40px 0; }
+  .stage-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 22px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s; }
+  .stage-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.1); }
+  .stage-card .stage-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sky); margin-bottom: 10px; }
+  .stage-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .stage-card p { font-size: 13px; color: var(--muted); margin: 0; }
+  .stage-card .status-chip { display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: var(--green-light); color: var(--green); }
+  .stage-card .status-chip.pending { background: var(--sky-light); color: #2a7fa0; }
+  /* MILESTONE NAV */
+  .milestone-nav { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+  .milestone-dot { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1.5px solid var(--border); color: var(--muted); background: var(--white); cursor: pointer; }
+  .milestone-dot.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .milestone-dot.done { background: var(--green-light); color: var(--green); border-color: var(--green-light); }
+  /* STAGE HOME */
+  .stage-home-header { text-align: center; padding: 48px 0 32px; }
+  .stage-home-header .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sky); margin-bottom: 14px; }
+  .milestone-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 32px 0; }
+  .milestone-item { display: flex; gap: 18px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+  .milestone-item .num { font-size: 22px; font-weight: 800; color: var(--sky); flex-shrink: 0; line-height: 1.2; }
+  .milestone-item h4 { font-size: 1rem; margin-bottom: 4px; }
+  .milestone-item p { font-size: 13px; color: var(--muted); margin: 0; }
+  /* SECTION DIVIDER */
+  .section-divider { border: none; border-top: 2px solid var(--border); margin: 36px 0; }
+  /* SUMMARY */
+  .summary-section { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; }
+  .summary-section h3 { color: var(--sky); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .summary-field { margin-bottom: 16px; }
+  .summary-field .q { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .summary-field .a { font-size: 15px; color: var(--text); white-space: pre-wrap; }
+  .summary-field .a.empty { color: var(--muted); font-style: italic; }
+  .success-banner { background: var(--green-light); border: 1px solid var(--green); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px; color: var(--green); font-size: 15px; display: flex; align-items: center; gap: 12px; }
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .checklist li:last-child { border: none; }
+  .checklist input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: var(--green); cursor: pointer; }
+  /* GENERATION MAP */
+  .gen-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 20px 0; }
+  .gen-box { background: var(--sky-light); border-radius: var(--radius); padding: 16px; }
+  .gen-box .gen-label { font-size: 11px; font-weight: 700; color: #2a7fa0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  /* EMAIL MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 14px; padding: 36px; max-width: 500px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .modal h2 { font-size: 1.3rem; margin-bottom: 12px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .modal-btns { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
+  /* INFO BOX */
+  .info-box { background: var(--sky-light); border-left: 4px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin-bottom: 20px; }
+  .info-box p { font-size: 14px; margin: 0; }
+  /* PRINT */
+  @media print {
+    .site-header, .progress-bar-wrap, .nav-btns, .modal-overlay, .no-print { display: none !important; }
+    .screen { display: block !important; }
+    body { background: white; }
+    .container { padding: 20px; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .container { padding: 32px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="logo" onclick="navigate('home')">
+    <!-- Mercy Alliance SVG Logo -->
+    <svg width="185" height="32" viewBox="0 0 185 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mercy Alliance International">
+      <!-- Chevron 1 (left) -->
+      <polyline points="4,5 14,16 4,27" fill="none" stroke="#6ec6e6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Chevron 2 (right, offset) -->
+      <polyline points="13,5 23,16 13,27" fill="none" stroke="#6ec6e6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- MERCY ALLIANCE text -->
+      <text x="32" y="21" font-family="Montserrat,sans-serif" font-weight="700" font-size="15" fill="white" letter-spacing="1">MERCY ALLIANCE</text>
+    </svg>
+  </div>
+  <div class="stage-indicator" id="stageIndicator"></div>
+</header>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+</div>
+
+<!-- EMAIL MODAL -->
+<div class="modal-overlay" id="emailModal">
+  <div class="modal">
+    <h2>Submit to Your Coach</h2>
+    <p>Your answers will be compiled and sent to your coach at <strong>alyssa@mercyalliance.org</strong>. Make sure you've filled in all sections before submitting.</p>
+    <div class="field">
+      <label class="label" for="submitterName">Your Name</label>
+      <input type="text" id="submitterName" placeholder="Your full name" />
+    </div>
+    <div class="field">
+      <label class="label" for="submitterEmail">Your Email</label>
+      <input type="text" id="submitterEmail" placeholder="your@email.com" />
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-sky" onclick="sendToCoach()">Send to Coach â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: HOME ===================== -->
+<div class="screen active" id="screen-home">
+  <div class="hero">
+    <div class="hero-sub">Mercy Alliance International</div>
+    <h1>Discover Your Passion &amp; Purpose</h1>
+    <p>A three-stage guided journey to clarify your calling, build your vision, and launch a disciple-making movement.</p>
+    <button class="btn btn-sky" onclick="navigate('stage1-home')">Begin Stage 1 â</button>
+  </div>
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:8px;">Your Three-Stage Journey</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:0;">Work through each stage at your own pace. Your answers save automatically.</p>
+    <div class="stage-grid">
+      <div class="stage-card" onclick="navigate('stage1-home')">
+        <div class="stage-num">Stage 1</div>
+        <h3>Define Your Foundation</h3>
+        <p>Clarify your focus area, the people you serve, your current reality, and your foundation statement.</p>
+        <div class="status-chip pending" id="home-chip-1">Not started</div>
+      </div>
+      <div class="stage-card" onclick="navigate('stage2-home')">
+        <div class="stage-num">Stage 2</div>
+        <h3>Nail Your Vision</h3>
+        <p>Build your program, craft your message, and create your outreach page.</p>
+        <div class="status-chip pending" id="home-chip-2">Not started</div>
+      </div>
+      <div class="stage-card" onclick="navigate('stage3-home')">
+        <div class="stage-num">Stage 3</div>
+        <h3>Launch Your Movement</h3>
+        <p>Find your Person of Peace, launch your first Discovery Group, and multiply.</p>
+        <div class="status-chip pending" id="home-chip-3">Not started</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 HOME ===================== -->
+<div class="screen" id="screen-stage1-home">
+  <div class="container">
+    <div class="stage-home-header">
+      <div class="badge">Stage 1 of 3</div>
+      <h1>Define Your Foundation</h1>
+      <p style="color:var(--muted);max-width:520px;margin:12px auto 0;">Before you build anything â your messaging, your outreach, your program â you need to be crystal clear on your calling, the people you serve, and where you are starting from.</p>
+    </div>
+    <div class="milestone-list">
+      <div class="milestone-item">
+        <div class="num">1</div>
+        <div><h4>Discover Your Focus Area</h4><p>Find where your calling, experience, and a real need in the world intersect.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">2</div>
+        <div><h4>Define the People You Serve</h4><p>Get specific about who you are called to reach and what their world looks like.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">3</div>
+        <div><h4>Assess Your Current Reality</h4><p>Honestly evaluate where you are right now â what's working, what's not, and what you have to work with.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">4</div>
+        <div><h4>Write Your Foundation Statement</h4><p>Bring it all together into a clear, actionable statement of who you are and what you are believing God for.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn btn-primary" onclick="navigate('stage1-m1')">Start Stage 1 â</button>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('home')">â Back to Overview</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 MILESTONE 1 ===================== -->
+<div class="screen" id="screen-stage1-m1">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s1m1"></div>
+    <p class="hero-sub" style="color:var(--sky);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;">Stage 1 Â· Milestone 1</p>
+    <h1>Discover Your Focus Area</h1>
+    <p style="color:var(--muted);">Your focus area lives at the intersection of your calling, your experience, and a real need in the world. This is where you can do your most fruitful work.</p>
+    <blockquote>Clarity about your calling is not a marketing exercise â it is a faithfulness exercise.</blockquote>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Your Skills &amp; Experience</h2>
+      <div class="field">
+        <label class="label" for="s1m1_skills">What skills, training, and experience does your work draw on?</label>
+        <textarea id="s1m1_skills" placeholder="e.g. 15 years of cross-cultural ministry, training in oral Bible storying, background in community development..."></textarea>
+        <p class="hint">Include both formal training and lived experience. What have you learned the hard way?</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">Your Passion</h2>
+      <div class="field">
+        <label class="label" for="s1m1_passion">What are you most passionate about in your work? What energizes you?</label>
+        <textarea id="s1m1_passion"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m1_calling">How would you describe your sense of calling in one or two sentences?</label>
+        <textarea id="s1m1_calling" style="min-height:80px;"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">The Need You See</h2>
+      <div class="field">
+        <label class="label" for="s1m1_needs">What needs do you see in the community or context you feel called to?</label>
+        <textarea id="s1m1_needs"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m1_opportunities">What opportunities or open doors do you currently see?</label>
+        <textarea id="s1m1_opportunities"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Your Focus Area Statement</h2>
+      <p style="color:var(--muted);font-size:14px;">Where do your calling, experience, and the need in front of you converge? That intersection is your focus area.</p>
+      <div class="field">
+        <label class="label" for="s1m1_focus">Based on the above, describe your focus area in 1â2 sentences</label>
+        <textarea id="s1m1_focus" placeholder="My focus area is..."></textarea>
+        <p class="hint">ð¡ The most effective focus areas are specific enough to be actionable but broad enough to multiply.</p>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage1-home')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage1-m2')">Next: Define the People You Serve â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 MILESTONE 2 ===================== -->
+<div class="screen" id="screen-stage1-m2">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s1m2"></div>
+    <p class="hero-sub" style="color:var(--sky);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;">Stage 1 Â· Milestone 2</p>
+    <h1>Define the People You Serve</h1>
+    <p style="color:var(--muted);">Movements start with a specific people. The more clearly you can picture the people you are called to serve, the more effectively you can reach them.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Create a Person Profile</h2>
+      <p style="color:var(--muted);font-size:14px;">Think of a real person â or a composite of people â you already know or feel called to. Give them a name and describe their world.</p>
+      <div class="info-box">
+        <p><strong>Example:</strong> Amara is a 34-year-old movement practitioner in West Africa working among young Muslim women aged 18â30 who have moved from rural villages to the city for work. They are spiritually curious but have no safe space to ask questions about faith.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m2_profile">Describe the person or community you are called to serve</label>
+        <textarea id="s1m2_profile" placeholder="Give them a name, an age, a context. Make them real."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">What They Hope For &amp; Value</h2>
+      <div class="field">
+        <label class="label" for="s1m2_hope">What does this community hope for? What do they value most?</label>
+        <textarea id="s1m2_hope"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m2_open">What opportunities or open doors already exist in this community?</label>
+        <textarea id="s1m2_open"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">What They Struggle With</h2>
+      <div class="field">
+        <label class="label" for="s1m2_challenges">What are their greatest challenges â what keeps them from flourishing?</label>
+        <textarea id="s1m2_challenges"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m2_connect">Where and how does this community connect and communicate?</label>
+        <textarea id="s1m2_connect"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m2_barriers">What are the barriers to them engaging with the gospel or a Discovery Group?</label>
+        <textarea id="s1m2_barriers"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Sharpen Your Focus</h2>
+      <div class="field">
+        <label class="label" for="s1m2_noreach">Who are you NOT called to reach in this season?</label>
+        <textarea id="s1m2_noreach" placeholder="Being honest here sharpens your focus and frees you from trying to be everything to everyone."></textarea>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage1-m1')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage1-m3')">Next: Assess Your Current Reality â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 MILESTONE 3 ===================== -->
+<div class="screen" id="screen-stage1-m3">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s1m3"></div>
+    <p class="hero-sub" style="color:var(--sky);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;">Stage 1 Â· Milestone 3</p>
+    <h1>Assess Your Current Reality</h1>
+    <p style="color:var(--muted);">Before you build anything new, take stock of where you are. Honest assessment is not discouraging â it is the foundation of a real plan.</p>
+    <blockquote>"You can't get where you're going if you don't know where you are."</blockquote>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">What You Are Currently Doing</h2>
+      <div class="field">
+        <label class="label" for="s1m3_current">Describe the disciple-making or movement work you are currently involved in</label>
+        <textarea id="s1m3_current" placeholder="Ongoing relationships, groups, training you lead, communities you are part of..."></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m3_working">What is working well? Where are you seeing fruit?</label>
+        <textarea id="s1m3_working"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m3_notworking">What is not working? Where are you stuck or stalled?</label>
+        <textarea id="s1m3_notworking"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">What You Have to Work With</h2>
+      <div class="field">
+        <label class="label" for="s1m3_resources">What resources, relationships, and platforms do you currently have access to?</label>
+        <textarea id="s1m3_resources" placeholder="People, funding, networks, tools, platforms, partnerships..."></textarea>
+        <p class="hint">ð¡ Don't underestimate what you already have. Most movements start with far less than people think.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m3_gaps">What is currently missing â resources, skills, or relationships â that you will need?</label>
+        <textarea id="s1m3_gaps"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Your Biggest Obstacle</h2>
+      <div class="field">
+        <label class="label" for="s1m3_obstacle">What is the single greatest obstacle between where you are now and where you want to be?</label>
+        <textarea id="s1m3_obstacle" style="min-height:80px;"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m3_readiness">On a scale of 1â10, how ready do you feel to launch or scale your work right now â and why?</label>
+        <textarea id="s1m3_readiness" style="min-height:80px;"></textarea>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage1-m2')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage1-m4')">Next: Write Your Foundation Statement â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 MILESTONE 4 ===================== -->
+<div class="screen" id="screen-stage1-m4">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s1m4"></div>
+    <p class="hero-sub" style="color:var(--sky);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;">Stage 1 Â· Milestone 4</p>
+    <h1>Write Your Foundation Statement</h1>
+    <p style="color:var(--muted);">Everything you've clarified in Stage 1 comes together here. Your foundation statement is the anchor for everything you build next.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Transformation Statement</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> We help <em>[the people we are called to serve]</em> to <em>[what we do]</em> so that they can <em>[transformation we are believing for]</em>.</p>
+      <div class="info-box">
+        <p><strong>Example:</strong> We help movement practitioners in urban West Africa discover and apply DMM principles through relational coaching so that they can launch self-sustaining Discovery Groups and see disciple-making spread through their own networks.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="s1m4_transformation">Your Transformation Statement</label>
+        <textarea id="s1m4_transformation" placeholder="We help ... to ... so that they can ..."></textarea>
+        <p class="hint">ð¡ If your statement could apply to any ministry anywhere, it is too vague.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">Your Complete Foundation Statement</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> We work among <em>[focus area/community]</em>. The people we serve are <em>[description]</em>. We help them <em>[what you do]</em> so that they can <em>[transformation]</em>. What makes our approach distinctive is <em>[unique element]</em>.</p>
+      <div class="field">
+        <label class="label" for="s1m4_foundation">Write your complete foundation statement</label>
+        <textarea id="s1m4_foundation" style="min-height:180px;"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Stage 1 Readiness Check</h2>
+      <p style="color:var(--muted);font-size:14px;">Before moving to Stage 2, confirm that your foundation is solid.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" data-key="s1_ck_focus" /> I can describe my focus area in one or two clear sentences</li>
+        <li><input type="checkbox" data-key="s1_ck_people" /> I have a specific picture of the people I am called to serve</li>
+        <li><input type="checkbox" data-key="s1_ck_reality" /> I have honestly assessed where I am now â strengths, gaps, and obstacles</li>
+        <li><input type="checkbox" data-key="s1_ck_transform" /> I have written a clear transformation statement</li>
+        <li><input type="checkbox" data-key="s1_ck_foundation" /> My foundation statement reflects where God is calling me, not just where I'm comfortable</li>
+      </ul>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage1-m3')">â Back</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline no-print" onclick="openModal('stage1')">Submit to Coach</button>
+        <button class="btn btn-primary" onclick="navigate('stage1-summary')">View Summary â</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 1 SUMMARY ===================== -->
+<div class="screen" id="screen-stage1-summary">
+  <div class="container">
+    <div style="text-align:center;padding:32px 0 24px;">
+      <div style="font-size:40px;">â</div>
+      <h1 style="margin-top:12px;">Your Foundation is Set</h1>
+      <p style="color:var(--muted);">Here is everything you built in Stage 1. Review it with your coach before moving into Stage 2.</p>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 1 â Your Focus Area</h3>
+      <div class="summary-field"><div class="q">Skills &amp; Experience</div><div class="a" id="sum1_skills"></div></div>
+      <div class="summary-field"><div class="q">Passion &amp; Calling</div><div class="a" id="sum1_calling"></div></div>
+      <div class="summary-field"><div class="q">Focus Area Statement</div><div class="a" id="sum1_focus"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 2 â The People You Serve</h3>
+      <div class="summary-field"><div class="q">Person Profile</div><div class="a" id="sum1_profile"></div></div>
+      <div class="summary-field"><div class="q">What They Hope For</div><div class="a" id="sum1_hope"></div></div>
+      <div class="summary-field"><div class="q">Their Challenges</div><div class="a" id="sum1_challenges"></div></div>
+      <div class="summary-field"><div class="q">Barriers to Engagement</div><div class="a" id="sum1_barriers"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 3 â Current Reality</h3>
+      <div class="summary-field"><div class="q">What Is Working</div><div class="a" id="sum1_working"></div></div>
+      <div class="summary-field"><div class="q">What Is Not Working</div><div class="a" id="sum1_notworking"></div></div>
+      <div class="summary-field"><div class="q">Biggest Obstacle</div><div class="a" id="sum1_obstacle"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 4 â Foundation Statement</h3>
+      <div class="summary-field"><div class="q">Transformation Statement</div><div class="a" id="sum1_transformation"></div></div>
+      <div class="summary-field"><div class="q">Complete Foundation Statement</div><div class="a" id="sum1_foundation"></div></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage1-m4')">â Back</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline no-print" onclick="window.print()">ð¨ Print Summary</button>
+        <button class="btn btn-primary" onclick="navigate('stage2-home')">Stage 2: Nail Your Vision â</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 HOME ===================== -->
+<div class="screen" id="screen-stage2-home">
+  <div class="container">
+    <div class="stage-home-header">
+      <div class="badge">Stage 2 of 3</div>
+      <h1>Nail Your Vision</h1>
+      <p style="color:var(--muted);max-width:520px;margin:12px auto 0;">Define your training or program, build a compelling vision, craft your message, and create your outreach page â one milestone at a time.</p>
+    </div>
+    <div class="milestone-list">
+      <div class="milestone-item">
+        <div class="num">1</div>
+        <div><h4>Create Your Training or Program</h4><p>Identify the core challenge you address, name your program, and outline the mobilization journey step by step.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">2</div>
+        <div><h4>Craft Your Compelling Vision</h4><p>Define deliverables, supporting resources, investment levels, and the commitment that builds trust.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">3</div>
+        <div><h4>Craft Your Message</h4><p>Develop your invitation, articulate the opportunity, address hesitations, and communicate urgency.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">4</div>
+        <div><h4>Create Your Outreach Page</h4><p>Assemble every element into a clear, movement-focused outreach page that inspires people to say yes.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn btn-primary" onclick="navigate('stage2-m1')">Start Stage 2 â</button>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('home')">â Back to Overview</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 MILESTONE 1 ===================== -->
+<div class="screen" id="screen-stage2-m1">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s2m1"></div>
+    <h1>Create Your Training or Program</h1>
+    <p style="color:var(--muted);">Identify who you serve, define your training or program, and outline the mobilization journey it creates.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Who You Serve</h2>
+      <div class="field">
+        <label class="label" for="s2m1_challenges">What are the top 3â5 challenges the people you serve are facing right now?</label>
+        <textarea id="s2m1_challenges"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="s2m1_bestchallenge">Which single challenge are you best positioned to address â and why?</label>
+        <textarea id="s2m1_bestchallenge"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">Your Training or Program</h2>
+      <div class="field">
+        <label class="label" for="s2m1_progname">Program or Training Name</label>
+        <input type="text" id="s2m1_progname" placeholder="Name your program around the transformation it creates..." />
+        <p class="hint">ð¡ A strong name signals the outcome, not the method.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="s2m1_progtype">Program Type</label>
+        <select id="s2m1_progtype">
+          <option value="">â Select a type â</option>
+          <option>Training Program</option>
+          <option>Coaching Program</option>
+          <option>Group Program</option>
+          <option>Workshop or Retreat</option>
+          <option>Resource Guide</option>
+          <option>Membership Community</option>
+          <option>Done-for-You Service</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="s2m1_progdesc">Program Description</label>
+        <textarea id="s2m1_progdesc"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Program Outline</h2>
+      <p style="color:var(--muted);font-size:14px;">Break the mobilization journey into 3â6 main steps or phases.</p>
+      <div class="field">
+        <label class="label" for="s2m1_outline">Steps / Phases (list each on a new line)</label>
+        <textarea id="s2m1_outline" style="min-height:160px;" placeholder="Step 1: ...&#10;Step 2: ...&#10;Step 3: ..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Transformation Statement</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> We help <em>[people of peace]</em> go from <em>[painful before state]</em> to <em>[desired after state]</em> so that they can <em>[ultimate movement outcome]</em>.</p>
+      <div class="field">
+        <label class="label" for="s2m1_transform">Your Transformation Statement</label>
+        <textarea id="s2m1_transform"></textarea>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage2-home')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage2-m2')">Next: Craft Your Vision â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 MILESTONE 2 ===================== -->
+<div class="screen" id="screen-stage2-m2">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s2m2"></div>
+    <blockquote>"It is not about the method â it is about the movement."</blockquote>
+    <h1>Craft Your Compelling Vision</h1>
+    <p style="color:var(--muted);">Build out every element of your compelling vision so that what you offer is clear, credible, and movement-focused.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Core Deliverables</h2>
+      <p style="color:var(--muted);font-size:14px;">After each deliverable, add "so that they canâ¦" to keep focus on movement outcomes.</p>
+      <div class="field">
+        <label class="label" for="s2m2_deliverables">List your core deliverables</label>
+        <textarea id="s2m2_deliverables" placeholder="e.g. 6-week coaching cohort, so that they can launch their first Discovery Group..."></textarea>
+        <p class="hint">ð¡ Each deliverable should point to a transformation outcome, not just a format.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">Supporting Resources</h2>
+      <h3>Resource 1</h3>
+      <div class="field"><label class="label" for="s2m2_r1name">Resource Name</label><input type="text" id="s2m2_r1name" /></div>
+      <div class="field"><label class="label" for="s2m2_r1desc">Description</label><textarea id="s2m2_r1desc" style="min-height:70px;"></textarea></div>
+      <div class="field"><label class="label" for="s2m2_r1barrier">What barrier does this address?</label><input type="text" id="s2m2_r1barrier" /></div>
+      <h3>Resource 2</h3>
+      <div class="field"><label class="label" for="s2m2_r2name">Resource Name</label><input type="text" id="s2m2_r2name" /></div>
+      <div class="field"><label class="label" for="s2m2_r2desc">Description</label><textarea id="s2m2_r2desc" style="min-height:70px;"></textarea></div>
+      <div class="field"><label class="label" for="s2m2_r2barrier">What barrier does this address?</label><input type="text" id="s2m2_r2barrier" /></div>
+      <h3>Resource 3</h3>
+      <div class="field"><label class="label" for="s2m2_r3name">Resource Name</label><input type="text" id="s2m2_r3name" /></div>
+      <div class="field"><label class="label" for="s2m2_r3desc">Description</label><textarea id="s2m2_r3desc" style="min-height:70px;"></textarea></div>
+      <div class="field"><label class="label" for="s2m2_r3barrier">What barrier does this address?</label><input type="text" id="s2m2_r3barrier" /></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Investment or Contribution</h2>
+      <div class="field"><label class="label" for="s2m2_invest">Investment Amount or Contribution Level</label><input type="text" id="s2m2_invest" /></div>
+      <div class="field"><label class="label" for="s2m2_investcomm">How will you communicate value and impact?</label><textarea id="s2m2_investcomm" style="min-height:80px;"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Access and Terms</h2>
+      <div class="field"><label class="label" for="s2m2_access">Access or Payment Plan Details</label><textarea id="s2m2_access" style="min-height:80px;"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">5</div>
+      <h2 style="margin-top:0">Commitment and Trust</h2>
+      <div class="field"><label class="label" for="s2m2_commitment">How will you describe your commitment to build trust?</label><textarea id="s2m2_commitment" style="min-height:80px;"></textarea></div>
+      <p class="hint">ð¡ Frame your commitment around the movement and transformation â not just the transaction.</p>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage2-m1')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage2-m3')">Next: Craft Your Message â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 MILESTONE 3 ===================== -->
+<div class="screen" id="screen-stage2-m3">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s2m3"></div>
+    <h1>Craft Your Message</h1>
+    <p style="color:var(--muted);">Craft your message before you finalize your program. This ensures everything you communicate is cohesive, compelling, and movement-focused.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">The Invitation</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> When someone engages with your program, they move from <em>current struggle</em> â to <em>desired movement outcome</em>.</p>
+      <div class="field"><label class="label" for="s2m3_invite">Your Invitation</label><textarea id="s2m3_invite"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">The Opportunity</h2>
+      <p style="color:var(--muted);font-size:14px;">Use <em>when / then</em> language â when your community has access to this, what becomes possible?</p>
+      <div class="field"><label class="label" for="s2m3_opportunity">Opportunity Statement</label><textarea id="s2m3_opportunity"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Your Credibility</h2>
+      <div class="field"><label class="label" for="s2m3_cred">Why should people trust you to guide them?</label><textarea id="s2m3_cred"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Top Hesitations</h2>
+      <h3>Hesitation 1</h3>
+      <div class="field"><label class="label" for="s2m3_h1">Hesitation</label><input type="text" id="s2m3_h1" /></div>
+      <div class="field"><label class="label" for="s2m3_h1r">How You Respond</label><textarea id="s2m3_h1r" style="min-height:70px;"></textarea></div>
+      <h3>Hesitation 2</h3>
+      <div class="field"><label class="label" for="s2m3_h2">Hesitation</label><input type="text" id="s2m3_h2" /></div>
+      <div class="field"><label class="label" for="s2m3_h2r">How You Respond</label><textarea id="s2m3_h2r" style="min-height:70px;"></textarea></div>
+      <h3>Hesitation 3</h3>
+      <div class="field"><label class="label" for="s2m3_h3">Hesitation</label><input type="text" id="s2m3_h3" /></div>
+      <div class="field"><label class="label" for="s2m3_h3r">How You Respond</label><textarea id="s2m3_h3r" style="min-height:70px;"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">5</div>
+      <h2 style="margin-top:0">Urgency and Momentum</h2>
+      <div class="field"><label class="label" for="s2m3_urgency">Why is now the right time? What is the cost of waiting?</label><textarea id="s2m3_urgency"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">6</div>
+      <h2 style="margin-top:0">Full Message Draft</h2>
+      <div class="field"><label class="label" for="s2m3_message">Write your full message using everything above</label><textarea id="s2m3_message" style="min-height:200px;"></textarea></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage2-m2')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage2-m4')">Next: Outreach Page â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 MILESTONE 4 ===================== -->
+<div class="screen" id="screen-stage2-m4">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s2m4"></div>
+    <h1>Create Your Outreach Page</h1>
+    <p style="color:var(--muted);">Every element should point to one thing: the movement your training or program creates.</p>
+
+    <div class="card"><div class="card-number">1</div><h2 style="margin-top:0">Headline</h2><div class="field"><label class="label" for="s2m4_headline">Movement-Focused Headline</label><input type="text" id="s2m4_headline" placeholder="Speak directly to the transformation..." /></div></div>
+
+    <div class="card"><div class="card-number">2</div><h2 style="margin-top:0">Sub-Headline</h2><div class="field"><label class="label" for="s2m4_sub">Challenge &amp; Main Benefit</label><input type="text" id="s2m4_sub" /></div></div>
+
+    <div class="card"><div class="card-number">3</div><h2 style="margin-top:0">Your Message</h2><div class="field"><label class="label" for="s2m4_msg">Paste or summarize your message from Milestone 3</label><textarea id="s2m4_msg" style="min-height:160px;"></textarea></div></div>
+
+    <div class="card"><div class="card-number">4</div><h2 style="margin-top:0">Program Details</h2><div class="field"><label class="label" for="s2m4_details">Deliverables, Supporting Resources, and What Makes This Different</label><textarea id="s2m4_details" style="min-height:120px;"></textarea></div></div>
+
+    <div class="card"><div class="card-number">5</div><h2 style="margin-top:0">Investment or Contribution</h2><div class="field"><label class="label" for="s2m4_invest">How will you communicate value and access options?</label><textarea id="s2m4_invest" style="min-height:80px;"></textarea></div></div>
+
+    <div class="card"><div class="card-number">6</div><h2 style="margin-top:0">Call to Action</h2>
+      <div class="field"><label class="label" for="s2m4_cta">CTA Button Text</label><input type="text" id="s2m4_cta" placeholder="e.g. Apply to Join, Register Now..." /></div>
+      <div class="field"><label class="label" for="s2m4_ctasteps">Exact Steps to Take Action</label><textarea id="s2m4_ctasteps" style="min-height:80px;"></textarea></div>
+    </div>
+
+    <div class="card"><div class="card-number">7</div><h2 style="margin-top:0">Urgency &amp; Momentum</h2>
+      <div class="field"><label class="label" for="s2m4_urgtype">Type of Urgency</label>
+        <select id="s2m4_urgtype">
+          <option value="">â Select a type â</option>
+          <option>Limited Cohort Size</option>
+          <option>Registration Deadline</option>
+          <option>Founding Participant Pricing</option>
+          <option>Strategic Partnership Window</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label class="label" for="s2m4_urg">Describe Your Urgency or Momentum</label><textarea id="s2m4_urg" style="min-height:80px;"></textarea></div>
+    </div>
+
+    <div class="card"><div class="card-number">8</div><h2 style="margin-top:0">Commitment &amp; Trust</h2><div class="field"><label class="label" for="s2m4_trust">Full Commitment or Guarantee Statement</label><textarea id="s2m4_trust" style="min-height:80px;"></textarea></div></div>
+
+    <div class="card"><div class="card-number">9</div><h2 style="margin-top:0">Stories &amp; Proof</h2><div class="field"><label class="label" for="s2m4_stories">Testimonials, Movement Stories, and Case Studies</label><textarea id="s2m4_stories" style="min-height:120px;"></textarea></div></div>
+
+    <div class="card">
+      <div class="card-number">10</div>
+      <h2 style="margin-top:0">Outreach Page Checklist</h2>
+      <p style="color:var(--muted);font-size:14px;">Check each element once you have included it.</p>
+      <ul class="checklist" id="s2m4_checklist">
+        <li><input type="checkbox" data-key="s2m4_ck_headline" /> Movement-focused headline</li>
+        <li><input type="checkbox" data-key="s2m4_ck_sub" /> Sub-headline</li>
+        <li><input type="checkbox" data-key="s2m4_ck_invite" /> Opening invitation</li>
+        <li><input type="checkbox" data-key="s2m4_ck_opp" /> Opportunity statement</li>
+        <li><input type="checkbox" data-key="s2m4_ck_cred" /> Credibility &amp; experience</li>
+        <li><input type="checkbox" data-key="s2m4_ck_hesit" /> Hesitations addressed</li>
+        <li><input type="checkbox" data-key="s2m4_ck_prog" /> Program details</li>
+        <li><input type="checkbox" data-key="s2m4_ck_res" /> Supporting resources</li>
+        <li><input type="checkbox" data-key="s2m4_ck_invest" /> Investment communicated</li>
+        <li><input type="checkbox" data-key="s2m4_ck_cta" /> Call to action</li>
+        <li><input type="checkbox" data-key="s2m4_ck_urg" /> Urgency or momentum</li>
+        <li><input type="checkbox" data-key="s2m4_ck_trust" /> Commitment &amp; trust</li>
+        <li><input type="checkbox" data-key="s2m4_ck_proof" /> Stories &amp; proof</li>
+        <li><input type="checkbox" data-key="s2m4_ck_final" /> Final call to action</li>
+      </ul>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage2-m3')">â Back</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline no-print" onclick="openModal('stage2')">Submit to Coach</button>
+        <button class="btn btn-primary" onclick="navigate('stage2-summary')">View Summary â</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 2 SUMMARY ===================== -->
+<div class="screen" id="screen-stage2-summary">
+  <div class="container">
+    <div style="text-align:center;padding:32px 0 24px;">
+      <div style="font-size:40px;">â</div>
+      <h1 style="margin-top:12px;">Your Vision is Ready to Mobilize</h1>
+      <p style="color:var(--muted);">Here is everything you built in Stage 2. Review it, refine it, and use it as your mobilization foundation.</p>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 1 â Your Training or Program</h3>
+      <div class="summary-field"><div class="q">Program Name</div><div class="a" id="sum2_progname"></div></div>
+      <div class="summary-field"><div class="q">Program Type</div><div class="a" id="sum2_progtype"></div></div>
+      <div class="summary-field"><div class="q">Top Challenges Addressed</div><div class="a" id="sum2_challenges"></div></div>
+      <div class="summary-field"><div class="q">Program Description</div><div class="a" id="sum2_progdesc"></div></div>
+      <div class="summary-field"><div class="q">Program Outline</div><div class="a" id="sum2_outline"></div></div>
+      <div class="summary-field"><div class="q">Transformation Statement</div><div class="a" id="sum2_transform"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 2 â Your Compelling Vision</h3>
+      <div class="summary-field"><div class="q">Core Deliverables</div><div class="a" id="sum2_deliverables"></div></div>
+      <div class="summary-field"><div class="q">Investment / Contribution</div><div class="a" id="sum2_invest"></div></div>
+      <div class="summary-field"><div class="q">Commitment &amp; Trust</div><div class="a" id="sum2_commitment"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 3 â Your Message</h3>
+      <div class="summary-field"><div class="q">Your Invitation</div><div class="a" id="sum2_invite"></div></div>
+      <div class="summary-field"><div class="q">Opportunity Statement</div><div class="a" id="sum2_opportunity"></div></div>
+      <div class="summary-field"><div class="q">Your Credibility</div><div class="a" id="sum2_cred"></div></div>
+      <div class="summary-field"><div class="q">Urgency &amp; Momentum</div><div class="a" id="sum2_urgency"></div></div>
+      <div class="summary-field"><div class="q">Full Message Draft</div><div class="a" id="sum2_message"></div></div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Milestone 4 â Your Outreach Page</h3>
+      <div class="summary-field"><div class="q">Headline</div><div class="a" id="sum2_headline"></div></div>
+      <div class="summary-field"><div class="q">Sub-Headline</div><div class="a" id="sum2_sub"></div></div>
+      <div class="summary-field"><div class="q">Stories &amp; Proof</div><div class="a" id="sum2_stories"></div></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage2-m4')">â Back</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline no-print" onclick="window.print()">ð¨ Print Summary</button>
+        <button class="btn btn-primary" onclick="navigate('stage3-home')">Stage 3: Launch Your Movement â</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 3 HOME ===================== -->
+<div class="screen" id="screen-stage3-home">
+  <div class="container">
+    <div class="stage-home-header">
+      <div class="badge">Stage 3 of 3</div>
+      <h1>Launch Your Movement</h1>
+      <blockquote style="max-width:480px;margin:16px auto 0;">"Movements don't start with programs. They start with one person saying yes."</blockquote>
+      <p style="color:var(--muted);max-width:520px;margin:20px auto 0;">You've built your vision. You've clarified your calling. Now it's time to move. Stage 3 takes everything you've discerned and turns it into a concrete, step-by-step launch plan â one relationship, one group, one generation at a time.</p>
+    </div>
+    <div class="milestone-list">
+      <div class="milestone-item">
+        <div class="num">1</div>
+        <div><h4>Identify Your First Person of Peace</h4><p>Find the one relationship God has already prepared â and make a plan to pursue it.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">2</div>
+        <div><h4>Launch Your First Discovery Group</h4><p>Plan your first group using the 6-question Discovery process â no expertise required.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">3</div>
+        <div><h4>Build Your Multiplication Plan</h4><p>Map how your first group births the next â across four generations of disciples.</p></div>
+      </div>
+      <div class="milestone-item">
+        <div class="num">4</div>
+        <div><h4>Evaluate and Adjust</h4><p>Use the 3D-DMM framework to assess health, growth, and sustainability â then build your 90-day plan.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn btn-primary" onclick="navigate('stage3-m1')">Start Stage 3 â</button>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('home')">â Back to Overview</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 3 MILESTONE 1 ===================== -->
+<div class="screen" id="screen-stage3-m1">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s3m1"></div>
+    <h1>Identify Your First Person of Peace</h1>
+    <blockquote>"You are not looking for a crowd. You are looking for one person whose heart God has already prepared."</blockquote>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Your Relational Network</h2>
+      <p style="color:var(--muted);font-size:14px;">Start with who is already around you. You don't need to go far.</p>
+      <div class="field"><label class="label" for="s3m1_network">Who is already in your life who seems spiritually hungry or open? List 3â5 names or descriptions.</label><textarea id="s3m1_network" placeholder="You are not recruiting. You are noticing. Who asks questions about God? Who is going through something hard?"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">What a Person of Peace Looks Like in Your Context</h2>
+      <div class="field"><label class="label" for="s3m1_receptivity">What does receptivity look like in your culture or community?</label><textarea id="s3m1_receptivity"></textarea></div>
+      <div class="field"><label class="label" for="s3m1_welcome">What does it look like when someone welcomes you into their home or network?</label><textarea id="s3m1_welcome"></textarea></div>
+      <div class="field"><label class="label" for="s3m1_barriers">What barriers might make someone hesitant to engage?</label><textarea id="s3m1_barriers"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Your First 3â5 Relational Entry Points</h2>
+      <div class="field"><label class="label" for="s3m1_entrypoints">Where can you show up naturally in the next 30 days?</label><textarea id="s3m1_entrypoints" placeholder="A regular gathering, a shared activity, a neighborhood space, a workplace routine..."></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Your Person of Peace Strategy Statement</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> "I will look for a Person of Peace among <em>[community/network]</em> by <em>[specific action]</em> starting <em>[timeframe]</em>."</p>
+      <div class="field"><label class="label" for="s3m1_strategy">Write your strategy statement</label><textarea id="s3m1_strategy" placeholder="I will look for a Person of Peace among..."></textarea></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage3-home')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage3-m2')">Next: Launch Your Discovery Group â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 3 MILESTONE 2 ===================== -->
+<div class="screen" id="screen-stage3-m2">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s3m2"></div>
+    <h1>Launch Your First Discovery Group</h1>
+    <blockquote>If you can read it, you can lead it. No expertise required â just a willing heart and six questions.</blockquote>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Your Group Logistics</h2>
+      <div class="field"><label class="label" for="s3m2_where">Where will you meet?</label><input type="text" id="s3m2_where" placeholder="Home, workplace, neighborhood, online..." /></div>
+      <div class="field"><label class="label" for="s3m2_when">When will you meet?</label><input type="text" id="s3m2_when" placeholder="Day, time, frequency..." /></div>
+      <div class="field"><label class="label" for="s3m2_who">Who will be in your first group?</label><textarea id="s3m2_who" style="min-height:80px;" placeholder="2â5 people is ideal to start..."></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">The 6 Discovery Group Questions</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">These six questions are the engine of every Discovery Group. Memorize them. Trust them. Let them do the work.</p>
+      <div style="background:var(--sky-light);border-radius:var(--radius);padding:20px;margin-bottom:20px;">
+        <p style="font-size:13px;font-weight:700;color:#2a7fa0;margin-bottom:12px;">REFERENCE CARD â USE EVERY SESSION</p>
+        <ol style="margin-left:20px;line-height:2;font-size:14px;color:var(--text);line-height:1.9;">
+          <li>Recap: How did you do obeying and sharing what you learned last week?</li>
+          <li>What are you thankful for?</li>
+          <li>What is the biggest challenge or problem you are facing today?</li>
+          <li>Do you know someone you could serve this week?</li>
+          <li>What is God saying? <em>(Read the passage. Reread it. Retell it in your own words. Discuss together.)</em></li>
+          <li>If this is God speaking, what will you do about it? Who will you share it with?</li>
+        </ol>
+      </div>
+      <div class="field"><label class="label" for="s3m2_qdiscovery">Which questions feel most natural to you? Which feel most challenging?</label><textarea id="s3m2_qdiscovery"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Your First Session Plan</h2>
+      <div class="field"><label class="label" for="s3m2_passage">Which passage will you start with from the Creation to Christ curriculum?</label><input type="text" id="s3m2_passage" /></div>
+      <div class="field"><label class="label" for="s3m2_open">How will you open the group?</label><input type="text" id="s3m2_open" placeholder="A meal, a simple welcome, a question..." /></div>
+      <div class="field"><label class="label" for="s3m2_close">How will you close?</label><input type="text" id="s3m2_close" placeholder="Prayer, next steps, next meeting time..." /></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Tracking Obedience and Sharing</h2>
+      <p style="color:var(--muted);font-size:14px;">Questions 1 and 6 are the heartbeat of a Discovery Group.</p>
+      <div class="field"><label class="label" for="s3m2_track">How will you track whether group members are obeying and sharing?</label><textarea id="s3m2_track"></textarea></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage3-m1')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage3-m3')">Next: Build Your Multiplication Plan â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: STAGE 3 MILESTONE 3 ===================== -->
+<div class="screen" id="screen-stage3-m3">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s3m3"></div>
+    <h1>Build Your Multiplication Plan</h1>
+    <blockquote>"Inherent in every group are the seeds of the next group."</blockquote>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Identify Emerging Leaders</h2>
+      <div class="field"><label class="label" for="s3m3_leaders">Who shows leadership potential? Who is obeying consistently, sharing naturally?</label><textarea id="s3m3_leaders"></textarea></div>
+      <p class="hint">ð¡ You are not looking for the most educated. You are looking for the most obedient.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h2 style="margin-top:0">Your Commissioning Plan</h2>
+      <div class="field"><label class="label" for="s3m3_commission">At what point will you commission someone to start their own group?</label><textarea id="s3m3_commission" style="min-height:80px;"></textarea></div>
+      <div class="field"><label class="label" for="s3m3_support">How will you support them in their first 4â6 weeks?</label><textarea id="s3m3_support" style="min-height:80px;"></textarea></div>
+      <div class="field"><label class="label" for="s3m3_coach">What does it look like to move from leading the group to coaching the leader?</label><textarea id="s3m3_coach" style="min-height:80px;"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h2 style="margin-top:0">Your 4-Generation Map</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">A movement is defined as reaching the 4th generation of disciples.</p>
+      <div class="gen-map">
+        <div class="gen-box">
+          <div class="gen-label">Gen 1 â Your group</div>
+          <textarea id="s3m3_gen1" style="min-height:80px;background:transparent;border-color:rgba(110,198,230,0.4);font-size:14px;" placeholder="Who is in your first group?"></textarea>
+        </div>
+        <div class="gen-box">
+          <div class="gen-label">Gen 2 â From your members</div>
+          <textarea id="s3m3_gen2" style="min-height:80px;background:transparent;border-color:rgba(110,198,230,0.4);font-size:14px;" placeholder="Who could your members reach?"></textarea>
+        </div>
+        <div class="gen-box">
+          <div class="gen-label">Gen 3 â From their members</div>
+          <textarea id="s3m3_gen3" style="min-height:80px;background:transparent;border-color:rgba(110,198,230,0.4);font-size:14px;" placeholder="Who could Gen 2 leaders reach?"></textarea>
+        </div>
+        <div class="gen-box">
+          <div class="gen-label">Gen 4 â Movement threshold</div>
+          <textarea id="s3m3_gen4" style="min-height:80px;background:transparent;border-color:rgba(110,198,230,0.4);font-size:14px;" placeholder="What does self-sustaining look like?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h2 style="margin-top:0">Your Multiplication Statement</h2>
+      <p style="color:var(--muted);font-size:14px;"><strong>Formula:</strong> "My goal is to see <em>[number]</em> generations of disciples in <em>[timeframe]</em> among <em>[community]</em>. I will know multiplication is happening when <em>[specific observable indicator]</em>."</p>
+      <div class="field"><label class="label" for="s3m3_multstatement">Your Multiplication Statement</label><textarea id="s3m3_multstatement"></textarea></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="navigate('stage3-m2')">â Back</button>
+      <button class="btn btn-primary" onclick="navigate('stage3-m4')">Next: Evaluate &amp; Adjust â</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SC_REEN: STAGE 3 MILESTONE 4 ===================== -->
+<div class="screen" id="screen-stage3-m4">
+  <div class="container">
+    <div class="milestone-nav" id="mn-s3m4"></div>
+    <h1>Evaluate and Adjust</h1>
+    <blockquote>"Movements do not fail from lack of faith. They stall from lack of alignment. Evaluation is how you stay aligned."</blockquote>
+    <p style="color:var(--muted);margin-bottom:24px;">The 3D-DMM framework evaluates every group across three dimensions: <strong>Quality, Quantity, and Sustainability</strong>.</p>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h2 style="margin-top:0">Quality â Are Groups Biblically Healthy?</h2>
+      <div style="background:var(--green-light);border-radius:var(--radius);padding:16px;margin-bottom:18px;">
+        <p style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">ACTQ aCTAR LANGC£¶föçB×6¦S£G¶6öÆ÷#§f"Ò×FWB¶ÆæRÖVvC£ã²#à¢ÆÆå&WVçFæ6RæB&F6ÓÂöÆà¢ÆÆäFWf÷FöâFò67&GW&SÂöÆà¢ÆÆå6&VBÖVÇ2æBÆfRFövWFW#ÂöÆà¢ÆÆå6W'færæBvfæsÂöÆà¢ÆÆä×VÇFÇæsÂöÆà¢Â÷VÃà¢ÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓE÷VÆG#åvBVÆGæF6F÷'2vÆÂ÷RÆöö²f÷#óÂöÆ&VÃãÇFWF&VCÒ'36ÓE÷VÆG#ãÂ÷FWF&VãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓE÷VÆGöæR#åvB2FRöæRVÆGæF6F÷"÷RvÆÂG&6²g&öÒFöæSóÂöÆ&VÃãÆçWBGSÒ'FWB"CÒ'36ÓE÷VÆGöæR"óãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò&6&B#à¢ÆFb6Æ73Ò&6&BÖçVÖ&W"#ã#ÂöFcà¢Æ"7GÆSÒ&Ö&vâ×F÷£#åVçFG(	B÷rÖçw&÷W2ÂF66ÆW2ÂvVæW&Föç3óÂö#à¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEöw&÷W2#ä÷rÖçw&÷W2Fò÷RÆâFò7F'BâFRæWBF3óÂöÆ&VÃãÆçWBGSÒ'FWB"CÒ'36ÓEöw&÷W2"óãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEöF66ÆW2#ä÷rÖçV÷ÆR&R÷R&VÆWfærvöBf÷"âFRæWB"ÖöçF3óÂöÆ&VÃãÆçWBGSÒ'FWB"CÒ'36ÓEöF66ÆW2"óãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEövVæW&Föâ#åvBvVæW&Föâ&R÷Râæ÷sòvB2÷W"æWBvVæW&FöâvöÃóÂöÆ&VÃãÆçWBGSÒ'FWB"CÒ'36ÓEövVæW&Föâ"óãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò&6&B#à¢ÆFb6Æ73Ò&6&BÖçVÖ&W"#ã3ÂöFcà¢Æ"7GÆSÒ&Ö&vâ×F÷£#å7W7Fæ&ÆG(	B&RFW×VÇFÇærvF÷WB÷SóÂö#à¢ÆFb7GÆSÒ&&6¶w&÷VæC¢6ffc66C¶&÷&FW"ÖÆVgC£G6öÆB6Sfs·FFæs£G¶&÷&FW"×&FW3£f"Ò×&FW2f"Ò×&FW2¶Ö&vâÖ&÷GFöÓ£²#à¢Ç7GÆSÒ&föçB×6¦S£7¶6öÆ÷#¢6s¶Ö&vã£²#ãÇ7G&öæsî)ª7&F6Â&æ6ÆS£Â÷7G&öæsâFWVæFVæ72÷W"'6öÇWFRVæV×âFRvöÂ2Fòv÷&²÷W'6VÆb÷WBöb¦ö"ãÂ÷à¢ÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓE÷7W7Fâ#åvBv÷VÆBBÆöö²Æ¶Rf÷"w&÷W2Fò6öçFçVRvF÷WB÷W"F&V7BçföÇfVÖVçCóÂöÆ&VÃãÇFWF&VCÒ'36ÓE÷7W7Fâ#ãÂ÷FWF&VãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò&6&B#à¢ÆFb6Æ73Ò&6&BÖçVÖ&W"#ãCÂöFcà¢Æ"7GÆSÒ&Ö&vâ×F÷£#å÷W"ÔF7FöâÆãÂö#à¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEó3#äâFRæWB3F2vÆÎ(
+cÂöÆ&VÃãÇFWF&VCÒ'36ÓEó3"7GÆSÒ&ÖâÖVvC£²#ãÂ÷FWF&VãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEóc#äâFRæWBcF2vÆÎ(
+cÂöÆ&VÃãÇFWF&VCÒ'36ÓEóc"7GÆSÒ&ÖâÖVvC£²#ãÂ÷FWF&VãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEó#äâFRæWBF2vÆÎ(
+cÂöÆ&VÃãÇFWF&VCÒ'36ÓEó"7GÆSÒ&ÖâÖVvC£²#ãÂ÷FWF&VãÂöFcà¢ÆFb6Æ73Ò&fVÆB#ãÆÆ&VÂ6Æ73Ò&Æ&VÂ"f÷#Ò'36ÓEööæR#åvB2FRöæRFærFBÂbÆVgBVæFöæRÂv÷VÆB7F÷WfW'FæsóÂöÆ&VÃãÇFWF&VCÒ'36ÓEööæR#ãÂ÷FWF&VãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò&æbÖ'Fç2#à¢Æ'WGFöâ6Æ73Ò&'Fâ'FâÖv÷7B"öæ6Æ6³Ò&æfvFRw7FvS2ÖÓ2r#î(i&6³Âö'WGFöãà¢ÆFb7GÆSÒ&F7Æ¦fÆW¶v£'¶fÆW×w&§w&²#à¢Æ'WGFöâ6Æ73Ò&'Fâ'FâÖ÷WFÆæRæò×&çB"öæ6Æ6³Ò&÷VäÖöFÂw7FvS2r#å7V&ÖBFò6ö6Âö'WGFöãà¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×&Ö'"öæ6Æ6³Ò&æfvFRw7FvS2×7VÖÖ'r#åfWr×7VÖÖ'(i#Âö'WGFöãà¢ÂöFcà¢ÂöFcà¢ÂöFcà£ÂöFcà £ÂÒÒÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÒ45$TTã¢5DtR25TÔÔ%ÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÒÒÓà£ÆFb6Æ73Ò'67&VVâ"CÒ'67&VVâ×7FvS2×7VÖÖ'#à¢ÆFb6Æ73Ò&6öçFæW"#à¢ÆFb7GÆSÒ'FWBÖÆvã¦6VçFW#·FFæs£3'#G²#à¢ÆFb7GÆSÒ&föçB×6¦S£C²#ï	ù¨ÂöFcà¢Æ7GÆSÒ&Ö&vâ×F÷£'²#å÷W"Ö÷fVÖVçBÆâ2&VGãÂöà¢Ç7GÆSÒ&6öÆ÷#§f"ÒÖ×WFVB²#äW&R2WfW'Fær÷R'VÇBâ7FvR2â&WfWrBÂ&VfæRBÂæB'&ærBçFò÷W"æWB6ö6ær6öçfW'6FöâãÂ÷à¢ÂöFcà ¢ÆFb6Æ73Ò'7VÖÖ'×6V7Föâ#à¢Æ3äÖÆW7FöæR(	BW'6öâöbV6R7G&FVwÂö3à¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#å&VÆFöæÂæWGv÷&³ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öæWGv÷&²#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#åvB&V6WFfGÆöö·2Æ¶SÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5÷&V6WFfG#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#å&VÆFöæÂVçG'öçG3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öVçG'öçG2#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#å7G&FVw7FFVÖVçCÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5÷7G&FVw#ãÂöFcãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò'7VÖÖ'×6V7Föâ#à¢Æ3äÖÆW7FöæR"(	BF66÷fW'w&÷WÆãÂö3à¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#åvW&RòvVâòvóÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öÆöv7F72#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#äf'7B76vSÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5÷76vR#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ä÷r÷RvÆÂG&6²ö&VFVæ6SÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5÷G&6²#ãÂöFcãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò'7VÖÖ'×6V7Föâ#à¢Æ3äÖÆW7FöæR2(	B×VÇFÆ6FöâÖÂö3à¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#äVÖW&værÆVFW'3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öÆVFW'2#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ä6öÖÖ76öæærÆãÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5ö6öÖÖ76öâ#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ävVæW&FöâÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5övVã#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ävVæW&Föâ#ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5övVã"#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ävVæW&Föâ3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5övVã2#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ävVæW&FöâCÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5övVãB#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ä×VÇFÆ6Föâ7FFVÖVçCÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5ö×VÇG7FFVÖVçB#ãÂöFcãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò'7VÖÖ'×6V7Föâ#à¢Æ3äÖÆW7FöæRB(	BÔF7FöâÆãÂö3à¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#åVÆGæF6F÷#ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5÷VÆGöæR#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#äw&÷W2âF3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öw&÷W2#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#åV÷ÆRâ"ÖöçF3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5öF66ÆW2#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ã3ÔF7Föç3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5ó3#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ãcÔF7Föç3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5óc#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#ãÔF7Föç3ÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5ó#ãÂöFcãÂöFcà¢ÆFb6Æ73Ò'7VÖÖ'ÖfVÆB#ãÆFb6Æ73Ò'#åFRöæRFæsÂöFcãÆFb6Æ73Ò&"CÒ'7VÓ5ööæR#ãÂöFcãÂöFcà¢ÂöFcà ¢ÆFb6Æ73Ò&æbÖ'Fç2#à¢Æ'WGFöâ6Æ73Ò&'Fâ'FâÖv÷7B"öæ6Æ6³Ò&æfvFRw7FvS2ÖÓBr#î(i&6³Âö'WGFöãà¢ÆFb7GÆSÒ&F7Æ¦fÆW¶v£'¶fÆW×w&§w&²#à¢Æ'WGFöâ6Æ73Ò&'Fâ'FâÖ÷WFÆæRæò×&çB"öæ6Æ6³Ò'væF÷rç&çB#ï	ùj&çB7VÖÖ'Âö'WGFöãà¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×6·æò×&çB"öæ6Æ6³Ò&æfvFRvöÖRr#î(i&WGW&âFò÷fW'fWsÂö'WGFöãà¢ÂöFcà¢ÂöFcà¢ÂöFcà£ÂöFcà £Ç67&Cà¢òò)H)H7FFR)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦6öç7B4ô4ôTÔÂÒvÇ76ÖW&7ÆÆæ6Ræ÷&rs°¦6öç7Bdõ$Õ5$TUôBÒuõU%ôdõ$Õ5$TUôBs° ¦6öç7BÄÅôdTÄE2Ò°¢òò7FvRÓ¢w3Ó÷6¶ÆÇ2rÂw3Ó÷76öârÂw3Óö6ÆÆærrÂw3ÓöæVVG2rÂw3Óö÷÷'GVæFW2rÂw3Óöfö7W2rÀ¢òò7FvRÓ ¢w3Ó%÷&öfÆRrÂw3Ó%ö÷RrÂw3Ó%ö÷VârÂw3Ó%ö6ÆÆVævW2rÂw3Ó%ö6öææV7BrÂw3Ó%ö&'&W'2rÂw3Ó%öæ÷&V6rÀ¢òò7FvRÓ0¢w3Ó5ö7W'&VçBrÂw3Ó5÷v÷&¶ærrÂw3Ó5öæ÷Gv÷&¶ærrÂw3Ó5÷&W6÷W&6W2rÂw3Ó5öv2rÂw3Ó5öö'7F6ÆRrÂw3Ó5÷&VFæW72rÀ¢òò7FvRÓ@¢w3ÓE÷G&ç6f÷&ÖFöârÂw3ÓEöf÷VæFFöârÀ¢òò7FvR"Ó¢w3&Óö6ÆÆVævW2rÂw3&Óö&W7F6ÆÆVævRrÂw3&Ó÷&övæÖRrÂw3&Ó÷&öwGRrÀ¢w3&Ó÷&övFW62rÂw3&Óö÷WFÆæRrÂw3&Ó÷G&ç6f÷&ÒrÀ¢òò7FvR"Ó ¢w3&Ó%öFVÆfW&&ÆW2rÂw3&Ó%÷#æÖRrÂw3&Ó%÷#FW62rÂw3&Ó%÷#&'&W"rÀ¢w3&Ó%÷#&æÖRrÂw3&Ó%÷#&FW62rÂw3&Ó%÷#&&'&W"rÀ¢w3&Ó%÷#6æÖRrÂw3&Ó%÷#6FW62rÂw3&Ó%÷#6&'&W"rÀ¢w3&Ó%öçfW7BrÂw3&Ó%öçfW7F6öÖÒrÂw3&Ó%ö66W72rÂw3&Ó%ö6öÖÖFÖVçBrÀ¢òò7FvR"Ó0¢w3&Ó5öçfFRrÂw3&Ó5ö÷÷'GVæGrÂw3&Ó5ö7&VBrÀ¢w3&Ó5örÂw3&Ó5ö"rÂw3&Ó5ö"rÂw3&Ó5ö'"rÂw3&Ó5ö2rÂw3&Ó5ö7"rÀ¢w3&Ó5÷W&vVæ7rÂw3&Ó5öÖW76vRrÀ¢òò7FvR"Ó@¢w3&ÓEöVFÆæRrÂw3&ÓE÷7V"rÂw3&ÓEö×6rrÂw3&ÓEöFWFÇ2rÂw3&ÓEöçfW7BrÀ¢w3&ÓEö7FrÂw3&ÓEö7F7FW2rÂw3&ÓE÷W&wGRrÂw3&ÓE÷W&rrÂw3&ÓE÷G'W7BrÂw3&ÓE÷7F÷&W2rÀ¢òò7FvR2Ó¢w36ÓöæWGv÷&²rÂw36Ó÷&V6WFfGrÂw36Ó÷vVÆ6öÖRrÂw36Óö&'&W'2rÂw36ÓöVçG'öçG2rÂw36Ó÷7G&FVwrÀ¢òò7FvR2Ó ¢w36Ó%÷vW&RrÂw36Ó%÷vVârÂw36Ó%÷vòrÂw36Ó%÷F66÷fW'rÂw36Ó%÷76vRrÂw36Ó%ö÷VârÂw36Ó%ö6Æ÷6RrÂw36Ó%÷G&6²rÀ¢òò7FvR2Ó0¢w36Ó5öÆVFW'2rÂw36Ó5ö6öÖÖ76öârÂw36Ó5÷7W÷'BrÂw36Ó5ö6ö6rÀ¢w36Ó5övVãrÂw36Ó5övVã"rÂw36Ó5övVã2rÂw36Ó5övVãBrÂw36Ó5ö×VÇG7FFVÖVçBrÀ¢òò7FvR2Ó@¢w36ÓE÷VÆGrÂw36ÓE÷VÆGöæRrÂw36ÓEöw&÷W2rÂw36ÓEöF66ÆW2rÂw36ÓEövVæW&FöârÀ¢w36ÓE÷7W7FârÂw36ÓEó3rÂw36ÓEócrÂw36ÓEórÂw36ÓEööæRp¥Ó° ¦6öç7B4T4´$õô´U2Ò°¢òò7FvR&VFæW70¢w3ö6µöfö7W2rÂw3ö6µ÷V÷ÆRrÂw3ö6µ÷&VÆGrÂw3ö6µ÷G&ç6f÷&ÒrÂw3ö6µöf÷VæFFöârÀ¢òò7FvR"÷WG&V6vP¢w3&ÓEö6µöVFÆæRrÂw3&ÓEö6µ÷7V"rÂw3&ÓEö6µöçfFRrÂw3&ÓEö6µö÷rÀ¢w3&ÓEö6µö7&VBrÂw3&ÓEö6µöW6BrÂw3&ÓEö6µ÷&örrÂw3&ÓEö6µ÷&W2rÀ¢w3&ÓEö6µöçfW7BrÂw3&ÓEö6µö7FrÂw3&ÓEö6µ÷W&rrÂw3&ÓEö6µ÷G'W7BrÀ¢w3&ÓEö6µ÷&ööbrÂw3&ÓEö6µöfæÂp¥Ó° ¦ÆWB7W'&VçE67&VVâÒvöÖRs°¦ÆWB6fUFÖV÷WBÒçVÆÃ° ¢òò)H)HæfvFöâ)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦gVæ7FöâæfvFR67&VVâ°¢Fö7VÖVçBçVW'6VÆV7F÷$ÆÂrç67&VVâræf÷$V62Óâ2æ6Æ74Æ7Bç&VÖ÷fRv7FfRr°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'Bw67&VVâÒr²67&VVâ°¢bVÂVÂæ6Æ74Æ7BæFBv7FfRr°¢7W'&VçE67&VVâÒ67&VVã°¢væF÷rç67&öÆÅFòÂ°¢WFFTVFW"67&VVâ°¢WFFU&öw&W7267&VVâ°¢WFFTÖÆW7FöæTæb67&VVâ°¢b67&VVâææ6ÇVFW2w7VÖÖ'rfÆÅ7VÖÖ'67&VVâ°¢WFFTöÖT62°§Ð ¦gVæ7FöâWFFTVFW"67&VVâ°¢6öç7BÖÒ°¢vöÖRs¢rrÀ¢w7FvSÖöÖRs¢u7FvR¢FVfæR÷W"f÷VæFFöârÀ¢w7FvSÖÓs¢u7FvR+rÖÆW7FöæRrÀ¢w7FvSÖÓ"s¢u7FvR+rÖÆW7FöæR"rÀ¢w7FvSÖÓ2s¢u7FvR+rÖÆW7FöæR2rÀ¢w7FvSÖÓBs¢u7FvR+rÖÆW7FöæRBrÀ¢w7FvS×7VÖÖ's¢u7FvR+r7VÖÖ'rÀ¢w7FvS"ÖöÖRs¢u7FvR#¢æÂ÷W"f6öârÀ¢w7FvS"ÖÓs¢u7FvR"+rÖÆW7FöæRrÀ¢w7FvS"ÖÓ"s¢u7FvR"+rÖÆW7FöæR"rÀ¢w7FvS"ÖÓ2s¢u7FvR"+rÖÆW7FöæR2rÀ¢w7FvS"ÖÓBs¢u7FvR"+rÖÆW7FöæRBrÀ¢w7FvS"×7VÖÖ's¢u7FvR"+r7VÖÖ'rÀ¢w7FvS2ÖöÖRs¢u7FvR3¢ÆVæ6÷W"Ö÷fVÖVçBrÀ¢w7FvS2ÖÓs¢u7FvR2+rÖÆW7FöæRrÀ¢w7FvS2ÖÓ"s¢u7FvR2+rÖÆW7FöæR"rÀ¢w7FvS2ÖÓ2s¢u7FvR2+rÖÆW7FöæR2rÀ¢w7FvS2ÖÓBs¢u7FvR2+rÖÆW7FöæRBrÀ¢w7FvS2×7VÖÖ's¢u7FvR2+r7VÖÖ'rÀ¢Ó°¢Fö7VÖVçBævWDVÆVÖVçD'Bw7FvTæF6F÷"rçFWD6öçFVçBÒÖ·67&VVåÒÇÂrs°§Ð ¦gVæ7FöâWFFU&öw&W7267&VVâ°¢6öç7B÷&FW"Ò°¢vöÖRrÀ¢w7FvSÖöÖRrÂw7FvSÖÓrÂw7FvSÖÓ"rÂw7FvSÖÓ2rÂw7FvSÖÓBrÂw7FvS×7VÖÖ'rÀ¢w7FvS"ÖöÖRrÂw7FvS"ÖÓrÂw7FvS"ÖÓ"rÂw7FvS"ÖÓ2rÂw7FvS"ÖÓBrÂw7FvS"×7VÖÖ'rÀ¢w7FvS2ÖöÖRrÂw7FvS2ÖÓrÂw7FvS2ÖÓ"rÂw7FvS2ÖÓ2rÂw7FvS2ÖÓBrÂw7FvS2×7VÖÖ'p¢Ó°¢6öç7BGÒ÷&FW"ææFWöb67&VVâ°¢6öç7B7BÒGÃÒò¢ÖFç&÷VæBGò÷&FW"æÆVæwFÒ¢°¢Fö7VÖVçBævWDVÆVÖVçD'Bw&öw&W74&"rç7GÆRçvGFÒ7B²rRs°§Ð ¦gVæ7FöâWFFTÖÆW7FöæTæb67&VVâ°¢6öç7B6öæfw2Ò°¢w7FvSÖÓs¢²C¢vÖâ×3ÓrÂF÷FÃ¢BÂ7W'&VçC¢Â&Vf¢w7FvSÖÒrÂæÖW3¢²tfö7W2&VrÂuV÷ÆR÷R6W'fRrÂt7W'&VçB&VÆGrÂtf÷VæFFöâuÒÒÀ¢w7FvSÖÓ"s¢²C¢vÖâ×3Ó"rÂF÷FÃ¢BÂ7W'&VçC¢"Â&Vf¢w7FvSÖÒrÂæÖW3¢²tfö7W2&VrÂuV÷ÆR÷R6W'fRrÂt7W'&VçB&VÆGrÂtf÷VæFFöâuÒÒÀ¢w7FvSÖÓ2s¢²C¢vÖâ×3Ó2rÂF÷FÃ¢BÂ7W'&VçC¢2Â&Vf¢w7FvSÖÒrÂæÖW3¢²tfö7W2&VrÂuV÷ÆR÷R6W'fRrÂt7W'&VçB&VÆGrÂtf÷VæFFöâuÒÒÀ¢w7FvSÖÓBs¢²C¢vÖâ×3ÓBrÂF÷FÃ¢BÂ7W'&VçC¢BÂ&Vf¢w7FvSÖÒrÂæÖW3¢²tfö7W2&VrÂuV÷ÆR÷R6W'fRrÂt7W'&VçB&VÆGrÂtf÷VæFFöâuÒÒÀ¢w7FvS"ÖÓs¢²C¢vÖâ×3&ÓrÂF÷FÃ¢BÂ7W'&VçC¢Â&Vf¢w7FvS"ÖÒrÂæÖW3¢²u&öw&ÒrÂuf6öârÂtÖW76vRrÂt÷WG&V6uÒÒÀ¢w7FvS"ÖÓ"s¢²C¢vÖâ×3&Ó"rÂF÷FÃ¢BÂ7W'&VçC¢"Â&Vf¢w7FvS"ÖÒrÂæÖW3¢²u&öw&ÒrÂuf6öârÂtÖW76vRrÂt÷WG&V6uÒÒÀ¢w7FvS"ÖÓ2s¢²C¢vÖâ×3&Ó2rÂF÷FÃ¢BÂ7W'&VçC¢2Â&Vf¢w7FvS"ÖÒrÂæÖW3¢²u&öw&ÒrÂuf6öârÂtÖW76vRrÂt÷WG&V6uÒÒÀ¢w7FvS"ÖÓBs¢²C¢vÖâ×3&ÓBrÂF÷FÃ¢BÂ7W'&VçC¢BÂ&Vf¢w7FvS"ÖÒrÂæÖW3¢²u&öw&ÒrÂuf6öârÂtÖW76vRrÂt÷WG&V6uÒÒÀ¢w7FvS2ÖÓs¢²C¢vÖâ×36ÓrÂF÷FÃ¢BÂ7W'&VçC¢Â&Vf¢w7FvS2ÖÒrÂæÖW3¢²uW'6öâöbV6RrÂtF66÷fW'w&÷WrÂt×VÇFÆ6FöârÂtWfÇVFRuÒÒÀ¢w7FvS2ÖÓ"s¢²C¢vÖâ×36Ó"rÂF÷FÃ¢BÂ7W'&VçC¢"Â&Vf¢w7FvS2ÖÒrÂæÖW3¢²uW'6öâöbV6RrÂtF66÷fW'w&÷WrÂt×VÇFÆ6FöârÂtWfÇVFRuÒÒÀ¢w7FvS2ÖÓ2s¢²C¢vÖâ×36Ó2rÂF÷FÃ¢BÂ7W'&VçC¢2Â&Vf¢w7FvS2ÖÒrÂæÖW3¢²uW'6öâöbV6RrÂtF66÷fW'w&÷WrÂt×VÇFÆ6FöârÂtWfÇVFRuÒÒÀ¢w7FvS2ÖÓBs¢²C¢vÖâ×36ÓBrÂF÷FÃ¢BÂ7W'&VçC¢BÂ&Vf¢w7FvS2ÖÒrÂæÖW3¢²uW'6öâöbV6RrÂtF66÷fW'w&÷WrÂt×VÇFÆ6FöârÂtWfÇVFRuÒÒÀ¢Ó°¢6öç7B6frÒ6öæfw5·67&VVåÓ°¢b6fr&WGW&ã°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'B6fræB°¢bVÂ&WGW&ã°¢VÂæææW$DÔÂÒrs°¢f÷"ÆWBÒ²ÃÒ6frçF÷FÃ²²²°¢6öç7BF÷BÒFö7VÖVçBæ7&VFTVÆVÖVçBvFbr°¢F÷Bæ6Æ74æÖRÒvÖÆW7FöæRÖF÷Br²Â6fræ7W'&VçBòrFöæRr¢ÓÓÒ6fræ7W'&VçBòr7FfRr¢rr°¢F÷BçFWD6öçFVçBÒÂ6fræ7W'&VçBò~)É2r¢rr²6frææÖW5¶ÓÓ°¢F÷Bç7GÆRæ7W'6÷"ÒwöçFW"s°¢F÷Bæöæ6Æ6²ÒÓâæfvFR6frç&Vf²°¢VÂæVæD6ÆBF÷B°¢Ð§Ð ¢òò)H)HWFò×6fR)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦gVæ7Föâ6fTÆÂ°¢6öç7BFFÒ·Ó°¢ÄÅôdTÄE2æf÷$V6BÓâ°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢bVÂFF¶EÒÒVÂçfÇVS°¢Ò°¢4T4´$õô´U2æf÷$V6¶WÓâ°¢6öç7BVÂÒFö7VÖVçBçVW'6VÆV7F÷"¶FFÖ¶WÒ"G¶¶WÒ%Ö°¢bVÂFF¶¶WÒÒVÂæ6V6¶VC°¢Ò°¢Æö6Å7F÷&vRç6WDFVÒvFÖÕöFFrÂ¥4ôâç7G&ævgFF°§Ð ¦gVæ7FöâÆöDÆÂ°¢6öç7B&rÒÆö6Å7F÷&vRævWDFVÒvFÖÕöFFr°¢b&r&WGW&ã°¢6öç7BFFÒ¥4ôâç'6R&r°¢ÄÅôdTÄE2æf÷$V6BÓâ°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢bVÂbbFF¶EÒÓÒVæFVfæVBVÂçfÇVRÒFF¶EÓ°¢Ò°¢4T4´$õô´U2æf÷$V6¶WÓâ°¢6öç7BVÂÒFö7VÖVçBçVW'6VÆV7F÷"¶FFÖ¶WÒ"G¶¶WÒ%Ö°¢bVÂbbFF¶¶WÒÓÒVæFVfæVBVÂæ6V6¶VBÒFF¶¶WÓ°¢Ò°§Ð ¦gVæ7Föâ66VGVÆTWFõ6fR°¢6ÆV%FÖV÷WB6fUFÖV÷WB°¢6fUFÖV÷WBÒ6WEFÖV÷WB6fTÆÂÂ°§Ð ¢òò)H)H7VÖÖ')H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦gVæ7FöâfÆÅ7VÖÖ'67&VVâ°¢gVæ7FöâfÂB°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢&WGW&âVÂòVÂçfÇVRÇÂrr¢rs°¢Ð¢gVæ7Föâ6WB7VÖÖ'BÂFWB°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'B7VÖÖ'B°¢bVÂ&WGW&ã°¢VÂçFWD6öçFVçBÒFWBÇÂrs°¢VÂæ6Æ74æÖRÒvr²FWBòrr¢rV×Gr°¢bFWBVÂçFWD6öçFVçBÒræ÷BfÆÆVBâs°¢Ð ¢b67&VVâÓÓÒw7FvS×7VÖÖ'r°¢6WBw7VÓ÷6¶ÆÇ2rÂfÂw3Ó÷6¶ÆÇ2r°¢6WBw7VÓö6ÆÆærrÂfÂw3Óö6ÆÆærr°¢6WBw7VÓöfö7W2rÂfÂw3Óöfö7W2r°¢6WBw7VÓ÷&öfÆRrÂfÂw3Ó%÷&öfÆRr°¢6WBw7VÓö÷RrÂfÂw3Ó%ö÷Rr°¢6WBw7VÓö6ÆÆVævW2rÂfÂw3Ó%ö6ÆÆVævW2r°¢6WBw7VÓö&'&W'2rÂfÂw3Ó%ö&'&W'2r°¢6WBw7VÓ÷v÷&¶ærrÂfÂw3Ó5÷v÷&¶ærr°¢6WBw7VÓöæ÷Gv÷&¶ærrÂfÂw3Ó5öæ÷Gv÷&¶ærr°¢6WBw7VÓöö'7F6ÆRrÂfÂw3Ó5öö'7F6ÆRr°¢6WBw7VÓ÷G&ç6f÷&ÖFöârÂfÂw3ÓE÷G&ç6f÷&ÖFöâr°¢6WBw7VÓöf÷VæFFöârÂfÂw3ÓEöf÷VæFFöâr°¢Ð ¢b67&VVâÓÓÒw7FvS"×7VÖÖ'r°¢6WBw7VÓ%÷&övæÖRrÂfÂw3&Ó÷&övæÖRr°¢6WBw7VÓ%÷&öwGRrÂfÂw3&Ó÷&öwGRr°¢6WBw7VÓ%ö6ÆÆVævW2rÂfÂw3&Óö6ÆÆVævW2r°¢6WBw7VÓ%÷&övFW62rÂfÂw3&Ó÷&övFW62r°¢6WBw7VÓ%ö÷WFÆæRrÂfÂw3&Óö÷WFÆæRr°¢6WBw7VÓ%÷G&ç6f÷&ÒrÂfÂw3&Ó÷G&ç6f÷&Òr°¢6WBw7VÓ%öFVÆfW&&ÆW2rÂfÂw3&Ó%öFVÆfW&&ÆW2r°¢6WBw7VÓ%öçfW7BrÂfÂw3&Ó%öçfW7Br°¢6WBw7VÓ%ö6öÖÖFÖVçBrÂfÂw3&Ó%ö6öÖÖFÖVçBr°¢6WBw7VÓ%öçfFRrÂfÂw3&Ó5öçfFRr°¢6WBw7VÓ%ö÷÷'GVæGrÂfÂw3&Ó5ö÷÷'GVæGr°¢6WBw7VÓ%ö7&VBrÂfÂw3&Ó5ö7&VBr°¢6WBw7VÓ%÷W&vVæ7rÂfÂw3&Ó5÷W&vVæ7r°¢6WBw7VÓ%öÖW76vRrÂfÂw3&Ó5öÖW76vRr°¢6WBw7VÓ%öVFÆæRrÂfÂw3&ÓEöVFÆæRr°¢6WBw7VÓ%÷7V"rÂfÂw3&ÓE÷7V"r°¢6WBw7VÓ%÷7F÷&W2rÂfÂw3&ÓE÷7F÷&W2r°¢Ð ¢b67&VVâÓÓÒw7FvS2×7VÖÖ'r°¢6WBw7VÓ5öæWGv÷&²rÂfÂw36ÓöæWGv÷&²r°¢6WBw7VÓ5÷&V6WFfGrÂfÂw36Ó÷&V6WFfGr°¢6WBw7VÓ5öVçG'öçG2rÂfÂw36ÓöVçG'öçG2r°¢6WBw7VÓ5÷7G&FVwrÂfÂw36Ó÷7G&FVwr°¢6öç7BÆöv7F72Ò°¢fÂw36Ó%÷vW&RrbbuvW&S¢r²fÂw36Ó%÷vW&RrÀ¢fÂw36Ó%÷vVârbbuvVã¢r²fÂw36Ó%÷vVârÀ¢fÂw36Ó%÷vòrbbuvó¢r²fÂw36Ó%÷vòr¢ÒæfÇFW"&ööÆVâæ¦öâuÆâr°¢6WBw7VÓ5öÆöv7F72rÂÆöv7F72°¢6WBw7VÓ5÷76vRrÂfÂw36Ó%÷76vRr°¢6WBw7VÓ5÷G&6²rÂfÂw36Ó%÷G&6²r°¢6WBw7VÓ5öÆVFW'2rÂfÂw36Ó5öÆVFW'2r°¢6WBw7VÓ5ö6öÖÖ76öârÂfÂw36Ó5ö6öÖÖ76öâr°¢6WBw7VÓ5övVãrÂfÂw36Ó5övVãr°¢6WBw7VÓ5övVã"rÂfÂw36Ó5övVã"r°¢6WBw7VÓ5övVã2rÂfÂw36Ó5övVã2r°¢6WBw7VÓ5övVãBrÂfÂw36Ó5övVãBr°¢6WBw7VÓ5ö×VÇG7FFVÖVçBrÂfÂw36Ó5ö×VÇG7FFVÖVçBr°¢6WBw7VÓ5÷VÆGöæRrÂfÂw36ÓE÷VÆGöæRr°¢6WBw7VÓ5öw&÷W2rÂfÂw36ÓEöw&÷W2r°¢6WBw7VÓ5öF66ÆW2rÂfÂw36ÓEöF66ÆW2r°¢6WBw7VÓ5ó3rÂfÂw36ÓEó3r°¢6WBw7VÓ5ócrÂfÂw36ÓEócr°¢6WBw7VÓ5órÂfÂw36ÓEór°¢6WBw7VÓ5ööæRrÂfÂw36ÓEööæRr°¢Ð§Ð ¢òò)H)HöÖR62)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦gVæ7FöâWFFTöÖT62°¢6öç7B&rÒÆö6Å7F÷&vRævWDFVÒvFÖÕöFFr°¢b&r&WGW&ã°¢6öç7BFFÒ¥4ôâç'6R&r°¢6öç7B4FFÒ¶W2Óâ¶W2ç6öÖR²ÓâFF¶µÒbbFF¶µÒçG&ÒbbFF¶µÒçG&ÒæÆVæwFâ° ¢6öç7B3Ò4FF²w3Óöfö7W2rÂw3ÓEöf÷VæFFöârÂw3ÓE÷G&ç6f÷&ÖFöâuÒ°¢6öç7B3"Ò4FF²w3&Ó÷&övæÖRrÂw3&ÓEöVFÆæRrÂw3&Ó5öÖW76vRuÒ°¢6öç7B32Ò4FF²w36Ó÷7G&FVwrÂw36Ó5ö×VÇG7FFVÖVçBrÂw36ÓEööæRuÒ° ¢gVæ7Föâ6WD6BÂFöæR°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢bVÂ&WGW&ã°¢VÂçFWD6öçFVçBÒFöæRòtâ&öw&W72r¢tæ÷B7F'FVBs°¢VÂæ6Æ74æÖRÒw7FGW2Ö6r²FöæRòrr¢rVæFærr°¢Ð¢6WD6vöÖRÖ6ÓrÂ3°¢6WD6vöÖRÖ6Ó"rÂ3"°¢6WD6vöÖRÖ6Ó2rÂ32°§Ð ¢òò)H)HVÖÂÖöFÂ)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦ÆWBVæFæu7V&ÖE7FvRÒçVÆÃ° ¦gVæ7Föâ÷VäÖöFÂ7FvR°¢VæFæu7V&ÖE7FvRÒ7FvS°¢Fö7VÖVçBævWDVÆVÖVçD'BvVÖÄÖöFÂræ6Æ74Æ7BæFBv÷Vâr°§Ð¦gVæ7Föâ6Æ÷6TÖöFÂ°¢Fö7VÖVçBævWDVÆVÖVçD'BvVÖÄÖöFÂræ6Æ74Æ7Bç&VÖ÷fRv÷Vâr°§Ð ¦gVæ7Föâ'VÆDVÖÄ&öG7FvR°¢gVæ7FöâfÂB°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢&WGW&âVÂòVÂçfÇVRÇÂræ÷BfÆÆVBâr¢ræ÷BfÆÆVBâs°¢Ð¢6öç7BæÖRÒFö7VÖVçBævWDVÆVÖVçD'Bw7V&ÖGFW$æÖRrçfÇVRÇÂuVæ¶æ÷vâs°¢ÆWB&öGÒÖW&7ÆÆæ6RDÔÒ7V&Ö76öâg&öÒG¶æÖWÕÆåÆæ° ¢b7FvRÓÓÒw7FvSr°¢&öG³ÒÓÓÒ5DtR¢DTdäRõU"dõTäDDôâÓÓÕÆåÆæ°¢&öG³Ò6¶ÆÇ2bWW&Væ6S¥ÆâG·fÂw3Ó÷6¶ÆÇ2rÕÆåÆæ°¢&öG³Ò76öâb6ÆÆæs¥ÆâG·fÂw3Óö6ÆÆærrÕÆåÆæ°¢&öG³Òfö7W2&V¥ÆâG·fÂw3Óöfö7W2rÕÆåÆæ°¢&öG³ÒW'6öâ&öfÆS¥ÆâG·fÂw3Ó%÷&öfÆRrÕÆåÆæ°¢&öG³ÒvBFW÷Rf÷#¥ÆâG·fÂw3Ó%ö÷RrÕÆåÆæ°¢&öG³ÒFV"6ÆÆVævW3¥ÆâG·fÂw3Ó%ö6ÆÆVævW2rÕÆåÆæ°¢&öG³Ò&'&W'2FòVævvVÖVçC¥ÆâG·fÂw3Ó%ö&'&W'2rÕÆåÆæ°¢&öG³ÒvB2v÷&¶æs¥ÆâG·fÂw3Ó5÷v÷&¶ærrÕÆåÆæ°¢&öG³ÒvB2æ÷Bv÷&¶æs¥ÆâG·fÂw3Ó5öæ÷Gv÷&¶ærrÕÆåÆæ°¢&öG³Ò&vvW7Bö'7F6ÆS¥ÆâG·fÂw3Ó5öö'7F6ÆRrÕÆåÆæ°¢&öG³ÒG&ç6f÷&ÖFöâ7FFVÖVçC¥ÆâG·fÂw3ÓE÷G&ç6f÷&ÖFöârÕÆåÆæ°¢&öG³Òf÷VæFFöâ7FFVÖVçC¥ÆâG·fÂw3ÓEöf÷VæFFöârÕÆæ°¢Ð¢b7FvRÓÓÒw7FvS"r°¢&öG³ÒÓÓÒ5DtR#¢äÂõU"d4ôâÓÓÕÆåÆæ°¢&öG³Ò&öw&Ó¢G·fÂw3&Ó÷&övæÖRrÒG·fÂw3&Ó÷&öwGRrÒÆæ°¢&öG³ÒFW67&Föã¥ÆâG·fÂw3&Ó÷&övFW62rÕÆåÆæ°¢&öG³ÒG&ç6f÷&ÖFöã¥ÆâG·fÂw3&Ó÷G&ç6f÷&ÒrÕÆåÆæ°¢&öG³Ò6÷&RFVÆfW&&ÆW3¥ÆâG·fÂw3&Ó%öFVÆfW&&ÆW2rÕÆåÆæ°¢&öG³ÒçfW7FÖVçC¢G·fÂw3&Ó%öçfW7BrÕÆåÆæ°¢&öG³ÒçfFFöã¥ÆâG·fÂw3&Ó5öçfFRrÕÆåÆæ°¢&öG³ÒgVÆÂÖW76vS¥ÆâG·fÂw3&Ó5öÖW76vRrÕÆåÆæ°¢&öG³ÒVFÆæS¢G·fÂw3&ÓEöVFÆæRrÕÆæ°¢&öG³Ò5D¢G·fÂw3&ÓEö7FrÕÆæ°¢Ð¢b7FvRÓÓÒw7FvS2r°¢&öG³ÒÓÓÒ5DtR3¢ÄTä4õU"ÔõdTÔTåBÓÓÕÆåÆæ°¢&öG³ÒW'6öâöbV6R7G&FVw¥ÆâG·fÂw36Ó÷7G&FVwrÕÆåÆæ°¢&öG³ÒF66÷fW'w&÷W¢vW&S¢G·fÂw36Ó%÷vW&RrÒÂvVã¢G·fÂw36Ó%÷vVârÕÆæ°¢&öG³Òf'7B76vS¢G·fÂw36Ó%÷76vRrÕÆåÆæ°¢&öG³Ò×VÇFÆ6Föâ7FFVÖVçC¥ÆâG·fÂw36Ó5ö×VÇG7FFVÖVçBrÕÆåÆæ°¢&öG³ÒÔFÆã¥Æã3F3¢G·fÂw36ÓEó3rÕÆãcF3¢G·fÂw36ÓEócrÕÆãF3¢G·fÂw36ÓEórÕÆåÆæ°¢&öG³ÒFRöæRFæs¥ÆâG·fÂw36ÓEööæRrÕÆæ°¢Ð¢&WGW&â&öG°§Ð ¦7æ2gVæ7Föâ6VæEFô6ö6°¢6öç7BæÖRÒFö7VÖVçBævWDVÆVÖVçD'Bw7V&ÖGFW$æÖRrçfÇVRçG&Ò°¢6öç7BVÖÂÒFö7VÖVçBævWDVÆVÖVçD'Bw7V&ÖGFW$VÖÂrçfÇVRçG&Ò°¢bæÖRÇÂVÖÂ²ÆW'BuÆV6RVçFW"÷W"æÖRæBVÖÂâr²&WGW&ã²Ð ¢6öç7B&öGÒ'VÆDVÖÄ&öGVæFæu7V&ÖE7FvR° ¢bdõ$Õ5$TUôBÓÓÒuõU%ôdõ$Õ5$TUôBr°¢6öç7B7V&¦V7BÒVæ6öFUU$6ö×öæVçBÖW&7ÆÆæ6RDÔÒ7V&Ö76öâ(	BG·VæFæu7V&ÖE7FvWÖ°¢6öç7BÖÇFô&öGÒVæ6öFUU$6ö×öæVçBg&öÓ¢G¶æÖWÒÂG¶VÖÇÓåÆåÆâG¶&öGÖ°¢væF÷ræÆö6Föâæ&VbÒÖÇFó¢G´4ô4ôTÔÇÓ÷7V&¦V7CÒG·7V&¦V7GÒf&öGÒG¶ÖÇFô&öGÖ°¢6Æ÷6TÖöFÂ°¢&WGW&ã°¢Ð ¢G'°¢6öç7B&W7ÒvBfWF6GG3¢òöf÷&×7&VRæòöbòG´dõ$Õ5$TUôGÖÂ°¢ÖWFöC¢uõ5BrÀ¢VFW'3¢²t6öçFVçBÕGRs¢vÆ6Föâö§6öârÂt66WBs¢vÆ6Föâö§6öârÒÀ¢&öG¢¥4ôâç7G&ævg²æÖRÂVÖÂÂ7FvS¢VæFæu7V&ÖE7FvRÂÖW76vS¢&öGÒ¢Ò°¢b&W7æö²°¢6Æ÷6TÖöFÂ°¢ÆW'B~)ÈR7V&ÖGFVB÷W"6ö6vÆÂ&V6VfR÷W"ç7vW'26÷'FÇâr°¢ÒVÇ6R°¢ÆW'Bu6öÖWFærvVçBw&öærâÆV6RG'vâ÷"VÖÂF&V7FÇFòr²4ô4ôTÔÂ°¢Ð¢Ò6F6R°¢ÆW'Bt6÷VÆBæ÷B7V&ÖBâÆV6RVÖÂ÷W"7VÖÖ'F&V7FÇFòr²4ô4ôTÔÂ°¢Ð§Ð ¢òò)H)HæB)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H)H ¦Fö7VÖVçBæFDWfVçDÆ7FVæW"tDôÔ6öçFVçDÆöFVBrÂÓâ°¢ÆöDÆÂ°¢WFFTöÖT62° ¢ÄÅôdTÄE2æf÷$V6BÓâ°¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'BB°¢bVÂVÂæFDWfVçDÆ7FVæW"vçWBrÂ66VGVÆTWFõ6fR°¢Ò° ¢Fö7VÖVçBçVW'6VÆV7F÷$ÆÂu¶FFÖ¶WÒræf÷$V6VÂÓâ°¢VÂæFDWfVçDÆ7FVæW"v6ævRrÂ6fTÆÂ°¢Ò° ¢Fö7VÖVçBævWDVÆVÖVçD'BvVÖÄÖöFÂræFDWfVçDÆ7FVæW"v6Æ6²rÂgVæ7FöâR°¢bRçF&vWBÓÓÒF26Æ÷6TÖöFÂ°¢Ò°§Ò°£Â÷67&Cà£Âö&öGà£ÂöFÖÃà
